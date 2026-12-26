@@ -1,51 +1,55 @@
 # Note Joma
 
-NSTU EEE department er note sharing app. Student ra nijer batch er segment e note upload kore, ar teacher ra alada Teachers corner e slide ba note share kore.
+A note-sharing app for the Department of EEE, NSTU. Students upload notes to their own batch's section, and teachers share slides and notes in a separate Teachers corner.
 
-## Ki ki kaj kore
+## Features
 
-- **Gmail login:** shudhu `@gmail.com` account diye login kora jay.
-- **Batch segment:** Batch 16, 17, 18, 19, 20 er alada alada tab. Teacher ra **+ New batch** chepe notun batch (21, 22...) jog korte pare.
-- **Note upload:** name, ID, semester, course, title, details ar Google Drive link diye note upload kora jay.
-- **Teachers corner:** shudhu teacher ra upload korte pare. Baki shobai dekhte o download korte pare.
-- **Search:** name, ID, course ba title diye khoja jay.
-- **App hishebe install:** phone e install kore home screen theke chalano jay.
+- **Gmail login:** Only `@gmail.com` accounts can sign in.
+- **Batch sections:** Separate tabs for Batch 16, 17, 18, 19 and 20. Teachers can add new batches (21, 22, ...) with the **+ New batch** button.
+- **Note upload:** Upload a note with your name, ID, semester, course, title, details and a Google Drive link.
+- **Teachers corner:** Only teachers can upload here. Everyone else can view and download.
+- **Search:** Search by name, ID, course or title.
+- **Installable:** Install it on your phone and open it from the home screen like a normal app.
 
 ## Files
 
-| File | Kaj |
+| File | Purpose |
 |---|---|
-| `index.html` | Pura app (design, logic, cartoon) |
-| `manifest.json` | App er nam, icon, rong (install er jonno) |
-| `icon-192.png`, `icon-512.png` | App icon |
-| `firestore.rules` | Database er security rules |
+| `index.html` | The whole app (design, logic and cartoons) |
+| `manifest.json` | App name, icons and colors (needed for installation) |
+| `icon-192.png`, `icon-512.png` | App icons |
+| `firestore.rules` | Database security rules |
 
-## Dui rokom mode
+## Two modes
 
-**1. Demo mode (setup chhara):** `index.html` Chrome e khulun. Gmail address likhe **Continue** chapun. Data shudhu oi device e thake, onno keu dekhte pabe na. Test er jonno bhalo.
+**1. Demo mode (no setup):** Open `index.html` in Chrome, enter a Gmail address and tap **Continue**. Data stays on that device only and nobody else can see it. Good for testing.
 
-**2. Real mode (shobai ekshathe dekhbe):** Firebase setup lagbe, niche dekhun.
+**2. Real mode (shared with everyone):** Requires a Firebase setup, described below.
 
-## Real mode setup (Firebase, free)
+## Real mode setup (Firebase, free plan)
 
-1. console.firebase.google.com e giye notun project banan.
-2. Project e **Web app** add korun. Je `config` pabe seta `index.html` er `const config = {...}` er jaygay boshan.
-3. **Authentication > Sign-in method** theke **Google** enable korun.
-4. **Firestore Database** create korun. **Rules** tab e `firestore.rules` er lekha paste kore **Publish** korun.
-5. Teacher der Gmail address `index.html` er `const TEACHERS = [...]` e ar `firestore.rules` er `teacher()` function e, dui jaygatei din.
-6. App ta host korun (Netlify Drop ba Firebase Hosting). Je domain pabe seta **Authentication > Settings > Authorized domains** e add korun.
+1. Go to console.firebase.google.com and create a new project.
+2. Add a **Web app** to the project. Paste the `config` you receive into `const config = {...}` in `index.html`.
+3. Under **Authentication > Sign-in method**, enable **Google**.
+4. Create a **Firestore Database**. In the **Rules** tab, paste the contents of `firestore.rules` and click **Publish**.
+5. Add your teachers' Gmail addresses in two places: `const TEACHERS = [...]` in `index.html` and the `teacher()` function in `firestore.rules`.
+6. Host the app (Netlify Drop or Firebase Hosting). Add the resulting domain under **Authentication > Settings > Authorized domains**.
 
-## Phone e install
+## Installing on a phone
 
-**Chrome (Android):** host kora link khulun, **⋮ menu > Add to Home screen / Install app**.
+**Chrome (Android):** Open the hosted link, then tap **⋮ menu > Add to Home screen / Install app**.
 
-**iPhone:** Safari te link khulun, **Share > Add to Home Screen**.
+**iPhone:** Open the link in Safari, then tap **Share > Add to Home Screen**.
 
-**APK:** link ta pwabuilder.com e din, **Package for stores > Android** theke APK baniye nin. Signing key file ta joto kore rakhun.
+**APK:** Enter your hosted link at pwabuilder.com and choose **Package for stores > Android** to generate an APK. Keep the signing key file safe, because you will need it for future updates.
 
-## Janar moto kichu kotha
+## Good to know
 
-- Notun note upload korle kon batch tab e acho seta batch hishebe jay. Rules e bhetore batch er upor check nei, tai keu onno batch e upload korte pare.
-- Real mode e login kora jekono Gmail user shobar note, name ar ID dekhte pabe.
-- Drive e file share korar somoy "Anyone with the link can view" set korun, noyto onno ra khulte parbe na.
-- File upload hoy Drive link diye. Firebase Storage use kora hoyni.
+- A note is uploaded to whichever batch tab is open. The security rules do not check which batch a user belongs to, so anyone can upload to any batch.
+- In real mode, every signed-in Gmail user can see all notes, including names and IDs.
+- When sharing a file on Drive, set access to "Anyone with the link can view", or others will not be able to open it.
+- Files are shared as Drive links. Firebase Storage is not used.
+
+## License
+
+Released under the MIT License. See `LICENSE`.
